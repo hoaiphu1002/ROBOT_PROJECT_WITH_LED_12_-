@@ -1,0 +1,7 @@
+../Core/Src/rfid.c:46:6:MFRC522_SoftReset	8	static
+../Core/Src/rfid.c:52:6:checkerror	16	static
+../Core/Src/rfid.c:63:6:checkstatus	40	static
+../Core/Src/rfid.c:81:6:CAN_Send_UID	104	static
+../Core/Src/rfid.c:91:6:printUserName	120	static
+../Core/Src/rfid.c:133:6:isAuthorizedUID	24	static
+../Core/Src/rfid.c:144:6:checkRFIDAndControlRelay	96	static
