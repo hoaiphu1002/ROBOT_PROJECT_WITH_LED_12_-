@@ -21,9 +21,13 @@
 #include "BN055_IT.h"
 #include "can_send_noblocking.h"
 #include "led_control.h"
+#include "H52CT.h"
+
 //khai báo mở rộng, không định nghĩa lại
 extern UART_HandleTypeDef huart1;
+extern UART_HandleTypeDef huart2;
 extern CAN_HandleTypeDef hcan1;
+extern CAN_HandleTypeDef hcan2;
 extern CAN_TxHeaderTypeDef TxHeader;
 extern CAN_RxHeaderTypeDef RxHeader;
 extern uint32_t TxMailbox;
@@ -222,55 +226,11 @@ extern volatile uint8_t CAN_SEND_US01 ;
 
 void Send_All_SensorData_CAN(void)
 {
-    // ✅ 1. CHỈ GỬI KHI MASTER RA LỆNH (ID = 0x020)
-
-
-    // ✅ 2. GỬI IMU
-    if (BNO055_IsStable() && imu_warmup_done) {
-//        BNO055_SendEulerCAN();
-        BNO055_SendQuaternionCAN();
-        BNO055_SendGyroCAN();
-//    	BNO055_SendYaw_quaternion();
-
-    }
-
+	H52CT_Read_And_Process(&huart1);
     // ✅ 3. GỬI SIÊU ÂM
     US01_SendAllDistances_CAN();       // Gửi qua CAN
-//    uint8_t signal = 0x00;
-//    uint32_t Truoc2 = US01_GetDistance(0);
-//    uint32_t Truoc1 = US01_GetDistance(2);
-//    uint32_t Trai   = US01_GetDistance(1);
-//    uint32_t Phai   = US01_GetDistance(3);
-//    // Kiểm tra các vùng
-//    bool Truoc_OK  = (Truoc1 < 30 && Truoc1 != 0) || (Truoc2 < 30 && Truoc2 != 0);
-//    bool HaiBen_OK = (Trai   < 25 && Trai   != 0) || (Phai   < 25 && Phai   != 0);
-//    bool BaBen_OK  = Truoc_OK && HaiBen_OK;
-//    bool TatCa_OK  = (Truoc1 < 25 && Truoc1 != 0) &&
-//                     (Truoc2 < 25 && Truoc2 != 0) &&
-//                     (Trai   < 20 && Trai   != 0) &&
-//                     (Phai   < 20 && Phai   != 0);
-//
-//    // Xác định giá trị gửi
-//    if (TatCa_OK) {
-//        signal = 0x03;
-//    } else if (BaBen_OK) {
-//        signal = 0x02;
-//    } else if (Truoc_OK) {
-//        signal = 0x01;
-//    } else {
-//        signal = 0x00; // Ra khỏi 3 trường hợp trên
-//    }
-//
-//    // Luôn gửi giá trị hiện tại nhưng không để LED bị treo nếu CAN lỗi
-//    uint8_t data[8] = {0};
-//    data[0] = signal;
-//    if (HAL_CAN_GetState(&hcan1) == HAL_CAN_STATE_READY ||
-//        HAL_CAN_GetState(&hcan1) == HAL_CAN_STATE_LISTENING)
-//    {
-//        if (CAN_SendTopicData(TOPIC_ID_SENSOR, data, 8) != HAL_OK) {
-//            // Bỏ qua lỗi CAN, LED vẫn hoạt động
-//        }
-//    }
+    Process_Ultrasonic_And_Control_Relay();
+
 
 }
 

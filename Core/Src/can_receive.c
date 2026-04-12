@@ -19,6 +19,7 @@
 //  Chỉ khai báo extern, KHÔNG định nghĩa lại
 extern UART_HandleTypeDef huart1;
 extern CAN_HandleTypeDef hcan1;
+extern CAN_HandleTypeDef hcan2;
 extern CAN_TxHeaderTypeDef TxHeader;
 extern CAN_RxHeaderTypeDef RxHeader;
 extern uint32_t TxMailbox;
@@ -53,7 +54,7 @@ void CAN_ReceiveAndPrint(void)
 //    uint8_t RxData[8];
     char buffer[64];
 
-//    HAL_CAN_GetRxMessage(&hcan1, CAN_RX_FIFO0, &RxHeader, rxData) ;
+//    HAL_CAN_GetRxMessage(&hcan2, CAN_RX_FIFO0, &RxHeader, rxData) ;
 
     if (RxHeader.DLC == 0) {
         HAL_UART_Transmit(&huart1, (uint8_t*)"⚠️ EMPTY FRAME RECEIVED\r\n", 26, HAL_MAX_DELAY);

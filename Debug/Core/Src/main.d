@@ -40,7 +40,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Core/Inc/display.h ../Core/Inc/BNO055_STM32.h ../Core/Inc/can_topic.h \
  ../Core/Inc/rfid.h ../Core/Inc/Debug.h ../Core/Inc/can_receive.h \
  ../Core/Inc/ultrasonic_sensor.h ../Core/Inc/nvic_config.h \
- ../Core/Inc/can_tranceive.h ../Core/Inc/led_control.h
+ ../Core/Inc/can_tranceive.h ../Core/Inc/led_control.h \
+ ../Core/Inc/hienthi.h ../Core/Inc/H52CT.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -93,3 +94,5 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Core/Inc/nvic_config.h:
 ../Core/Inc/can_tranceive.h:
 ../Core/Inc/led_control.h:
+../Core/Inc/hienthi.h:
+../Core/Inc/H52CT.h:

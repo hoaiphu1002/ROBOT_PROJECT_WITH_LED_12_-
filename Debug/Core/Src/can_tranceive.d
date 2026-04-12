@@ -42,7 +42,7 @@ Core/Src/can_tranceive.o: ../Core/Src/can_tranceive.c \
  ../Core/Inc/BNO055_STM32.h ../Core/Inc/can_topic.h ../Core/Inc/rfid.h \
  ../Core/Inc/can_topic.h ../Core/Inc/ultrasonic_sensor.h \
  ../Core/Inc/BN055_IT.h ../Core/Inc/can_send_noblocking.h \
- ../Core/Inc/led_control.h
+ ../Core/Inc/led_control.h ../Core/Inc/H52CT.h
 ../Core/Inc/can_receive.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -95,3 +95,4 @@ Core/Src/can_tranceive.o: ../Core/Src/can_tranceive.c \
 ../Core/Inc/BN055_IT.h:
 ../Core/Inc/can_send_noblocking.h:
 ../Core/Inc/led_control.h:
+../Core/Inc/H52CT.h:

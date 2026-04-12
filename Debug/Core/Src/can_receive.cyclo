@@ -1,2 +1,2 @@
-../Core/Src/can_receive.c:34:6:HAL_CAN_RxFifo0MsgPendingCallback	3
-../Core/Src/can_receive.c:51:6:CAN_ReceiveAndPrint	4
+../Core/Src/can_receive.c:35:6:HAL_CAN_RxFifo0MsgPendingCallback	3
+../Core/Src/can_receive.c:52:6:CAN_ReceiveAndPrint	4

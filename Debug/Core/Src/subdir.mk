@@ -8,6 +8,7 @@ C_SRCS += \
 ../Core/Src/BN055_IT.c \
 ../Core/Src/BNO055.c \
 ../Core/Src/Debug.c \
+../Core/Src/H52CT.c \
 ../Core/Src/MQ135.c \
 ../Core/Src/PN532.c \
 ../Core/Src/RC522.c \
@@ -16,6 +17,7 @@ C_SRCS += \
 ../Core/Src/can_tranceive.c \
 ../Core/Src/checkstatus.c \
 ../Core/Src/display.c \
+../Core/Src/hienthi.c \
 ../Core/Src/led_control.c \
 ../Core/Src/liquidcrystal_i2c.c \
 ../Core/Src/main.c \
@@ -33,6 +35,7 @@ OBJS += \
 ./Core/Src/BN055_IT.o \
 ./Core/Src/BNO055.o \
 ./Core/Src/Debug.o \
+./Core/Src/H52CT.o \
 ./Core/Src/MQ135.o \
 ./Core/Src/PN532.o \
 ./Core/Src/RC522.o \
@@ -41,6 +44,7 @@ OBJS += \
 ./Core/Src/can_tranceive.o \
 ./Core/Src/checkstatus.o \
 ./Core/Src/display.o \
+./Core/Src/hienthi.o \
 ./Core/Src/led_control.o \
 ./Core/Src/liquidcrystal_i2c.o \
 ./Core/Src/main.o \
@@ -58,6 +62,7 @@ C_DEPS += \
 ./Core/Src/BN055_IT.d \
 ./Core/Src/BNO055.d \
 ./Core/Src/Debug.d \
+./Core/Src/H52CT.d \
 ./Core/Src/MQ135.d \
 ./Core/Src/PN532.d \
 ./Core/Src/RC522.d \
@@ -66,6 +71,7 @@ C_DEPS += \
 ./Core/Src/can_tranceive.d \
 ./Core/Src/checkstatus.d \
 ./Core/Src/display.d \
+./Core/Src/hienthi.d \
 ./Core/Src/led_control.d \
 ./Core/Src/liquidcrystal_i2c.d \
 ./Core/Src/main.d \
@@ -87,7 +93,7 @@ Core/Src/%.o Core/Src/%.su Core/Src/%.cyclo: ../Core/Src/%.c Core/Src/subdir.mk
 clean: clean-Core-2f-Src
 
 clean-Core-2f-Src:
-	-$(RM) ./Core/Src/BN055_IT.cyclo ./Core/Src/BN055_IT.d ./Core/Src/BN055_IT.o ./Core/Src/BN055_IT.su ./Core/Src/BNO055.cyclo ./Core/Src/BNO055.d ./Core/Src/BNO055.o ./Core/Src/BNO055.su ./Core/Src/Debug.cyclo ./Core/Src/Debug.d ./Core/Src/Debug.o ./Core/Src/Debug.su ./Core/Src/MQ135.cyclo ./Core/Src/MQ135.d ./Core/Src/MQ135.o ./Core/Src/MQ135.su ./Core/Src/PN532.cyclo ./Core/Src/PN532.d ./Core/Src/PN532.o ./Core/Src/PN532.su ./Core/Src/RC522.cyclo ./Core/Src/RC522.d ./Core/Src/RC522.o ./Core/Src/RC522.su ./Core/Src/can_receive.cyclo ./Core/Src/can_receive.d ./Core/Src/can_receive.o ./Core/Src/can_receive.su ./Core/Src/can_send_noblocking.cyclo ./Core/Src/can_send_noblocking.d ./Core/Src/can_send_noblocking.o ./Core/Src/can_send_noblocking.su ./Core/Src/can_tranceive.cyclo ./Core/Src/can_tranceive.d ./Core/Src/can_tranceive.o ./Core/Src/can_tranceive.su ./Core/Src/checkstatus.cyclo ./Core/Src/checkstatus.d ./Core/Src/checkstatus.o ./Core/Src/checkstatus.su ./Core/Src/display.cyclo ./Core/Src/display.d ./Core/Src/display.o ./Core/Src/display.su ./Core/Src/led_control.cyclo ./Core/Src/led_control.d ./Core/Src/led_control.o ./Core/Src/led_control.su ./Core/Src/liquidcrystal_i2c.cyclo ./Core/Src/liquidcrystal_i2c.d ./Core/Src/liquidcrystal_i2c.o ./Core/Src/liquidcrystal_i2c.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/nvic_config.cyclo ./Core/Src/nvic_config.d ./Core/Src/nvic_config.o ./Core/Src/nvic_config.su ./Core/Src/rfid.cyclo ./Core/Src/rfid.d ./Core/Src/rfid.o ./Core/Src/rfid.su ./Core/Src/sensor_test.cyclo ./Core/Src/sensor_test.d ./Core/Src/sensor_test.o ./Core/Src/sensor_test.su ./Core/Src/stm32f4xx_hal_msp.cyclo ./Core/Src/stm32f4xx_hal_msp.d ./Core/Src/stm32f4xx_hal_msp.o ./Core/Src/stm32f4xx_hal_msp.su ./Core/Src/stm32f4xx_it.cyclo ./Core/Src/stm32f4xx_it.d ./Core/Src/stm32f4xx_it.o ./Core/Src/stm32f4xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f4xx.cyclo ./Core/Src/system_stm32f4xx.d ./Core/Src/system_stm32f4xx.o ./Core/Src/system_stm32f4xx.su ./Core/Src/ultrasonic_sensor.cyclo ./Core/Src/ultrasonic_sensor.d ./Core/Src/ultrasonic_sensor.o ./Core/Src/ultrasonic_sensor.su
+	-$(RM) ./Core/Src/BN055_IT.cyclo ./Core/Src/BN055_IT.d ./Core/Src/BN055_IT.o ./Core/Src/BN055_IT.su ./Core/Src/BNO055.cyclo ./Core/Src/BNO055.d ./Core/Src/BNO055.o ./Core/Src/BNO055.su ./Core/Src/Debug.cyclo ./Core/Src/Debug.d ./Core/Src/Debug.o ./Core/Src/Debug.su ./Core/Src/H52CT.cyclo ./Core/Src/H52CT.d ./Core/Src/H52CT.o ./Core/Src/H52CT.su ./Core/Src/MQ135.cyclo ./Core/Src/MQ135.d ./Core/Src/MQ135.o ./Core/Src/MQ135.su ./Core/Src/PN532.cyclo ./Core/Src/PN532.d ./Core/Src/PN532.o ./Core/Src/PN532.su ./Core/Src/RC522.cyclo ./Core/Src/RC522.d ./Core/Src/RC522.o ./Core/Src/RC522.su ./Core/Src/can_receive.cyclo ./Core/Src/can_receive.d ./Core/Src/can_receive.o ./Core/Src/can_receive.su ./Core/Src/can_send_noblocking.cyclo ./Core/Src/can_send_noblocking.d ./Core/Src/can_send_noblocking.o ./Core/Src/can_send_noblocking.su ./Core/Src/can_tranceive.cyclo ./Core/Src/can_tranceive.d ./Core/Src/can_tranceive.o ./Core/Src/can_tranceive.su ./Core/Src/checkstatus.cyclo ./Core/Src/checkstatus.d ./Core/Src/checkstatus.o ./Core/Src/checkstatus.su ./Core/Src/display.cyclo ./Core/Src/display.d ./Core/Src/display.o ./Core/Src/display.su ./Core/Src/hienthi.cyclo ./Core/Src/hienthi.d ./Core/Src/hienthi.o ./Core/Src/hienthi.su ./Core/Src/led_control.cyclo ./Core/Src/led_control.d ./Core/Src/led_control.o ./Core/Src/led_control.su ./Core/Src/liquidcrystal_i2c.cyclo ./Core/Src/liquidcrystal_i2c.d ./Core/Src/liquidcrystal_i2c.o ./Core/Src/liquidcrystal_i2c.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/nvic_config.cyclo ./Core/Src/nvic_config.d ./Core/Src/nvic_config.o ./Core/Src/nvic_config.su ./Core/Src/rfid.cyclo ./Core/Src/rfid.d ./Core/Src/rfid.o ./Core/Src/rfid.su ./Core/Src/sensor_test.cyclo ./Core/Src/sensor_test.d ./Core/Src/sensor_test.o ./Core/Src/sensor_test.su ./Core/Src/stm32f4xx_hal_msp.cyclo ./Core/Src/stm32f4xx_hal_msp.d ./Core/Src/stm32f4xx_hal_msp.o ./Core/Src/stm32f4xx_hal_msp.su ./Core/Src/stm32f4xx_it.cyclo ./Core/Src/stm32f4xx_it.d ./Core/Src/stm32f4xx_it.o ./Core/Src/stm32f4xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32f4xx.cyclo ./Core/Src/system_stm32f4xx.d ./Core/Src/system_stm32f4xx.o ./Core/Src/system_stm32f4xx.su ./Core/Src/ultrasonic_sensor.cyclo ./Core/Src/ultrasonic_sensor.d ./Core/Src/ultrasonic_sensor.o ./Core/Src/ultrasonic_sensor.su
 
 .PHONY: clean-Core-2f-Src
 

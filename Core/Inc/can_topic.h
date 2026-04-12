@@ -11,6 +11,7 @@ typedef enum {
     TOPIC_ID_SEND_ALL  = 0x019,
 	TOPIC_ID_SENSOR    = 0X018,
 	TOPIC_ID_IMU_QUATERNION =0x015,
+	TOPIC_ID_BATTERY =0x010,
 
 } CAN_TopicID;
 #endif // __CAN_TOPIC_H

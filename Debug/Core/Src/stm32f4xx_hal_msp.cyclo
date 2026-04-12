@@ -12,5 +12,5 @@
 ../Core/Src/stm32f4xx_hal_msp.c:547:6:HAL_TIM_Base_MspInit	9
 ../Core/Src/stm32f4xx_hal_msp.c:734:6:HAL_TIM_MspPostInit	2
 ../Core/Src/stm32f4xx_hal_msp.c:766:6:HAL_TIM_Base_MspDeInit	9
-../Core/Src/stm32f4xx_hal_msp.c:932:6:HAL_UART_MspInit	2
-../Core/Src/stm32f4xx_hal_msp.c:972:6:HAL_UART_MspDeInit	2
+../Core/Src/stm32f4xx_hal_msp.c:932:6:HAL_UART_MspInit	3
+../Core/Src/stm32f4xx_hal_msp.c:1002:6:HAL_UART_MspDeInit	3

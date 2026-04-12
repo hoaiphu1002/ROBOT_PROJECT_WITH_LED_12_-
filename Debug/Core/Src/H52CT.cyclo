@@ -1,0 +1,3 @@
+../Core/Src/H52CT.c:13:10:Calculate_CRC16	4
+../Core/Src/H52CT.c:32:6:debug_dump_hex	2
+../Core/Src/H52CT.c:42:6:H52CT_Read_And_Process	9

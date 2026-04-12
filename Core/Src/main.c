@@ -36,6 +36,8 @@
 #include "nvic_config.h"
 #include "can_tranceive.h"
 #include "led_control.h"
+#include "hienthi.h"
+#include "H52CT.h"
 //#include "sensor_test.h"
 
 
@@ -79,6 +81,7 @@ TIM_HandleTypeDef htim8;
 TIM_HandleTypeDef htim10;
 
 UART_HandleTypeDef huart1;
+UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 
@@ -111,6 +114,7 @@ static void MX_TIM6_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_TIM7_Init(void);
 static void MX_TIM10_Init(void);
+static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -294,17 +298,18 @@ int main(void)
   MX_TIM3_Init();
   MX_TIM7_Init();
   MX_TIM10_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   MFRC522_Init();
   BNO055_Init();
   HD44780_Init(2);       // LCD 2 dòng
   HD44780_Backlight();   // Bật đèn nền
   MQ135_Config(&mq135, &hadc1);
+//  HAL_CAN_Start(&hcan1);
   HAL_CAN_Start(&hcan1);
-//  HAL_CAN_Start(&hcan2);
   CAN_DebugStatus();
+//  HAL_CAN_ConfigFilter(&hcan1, &canfilterconfig);
   HAL_CAN_ConfigFilter(&hcan1, &canfilterconfig);
-//  HAL_CAN_ConfigFilter(&hcan2, &canfilterconfig);
 	    // Cấu hình và hiệu chuẩn MQ135
 	    MQ135_Config(&mq135, &hadc1);
 	    MQ135_CalibrateRo(&mq135, 25.0f, 50.0f);  // không khí sạch giả lập
@@ -320,9 +325,8 @@ int main(void)
 	    HAL_TIM_Base_Start_IT(&htim7);
          HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, GPIO_PIN_RESET); // PA2 = 0 → Relay đỏ kích → NC ngắt → Đèn đỏ tắt
          HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_SET);   // PA3 = 1 → Relay xanh không kích → Đèn xanh sáng
-         Process_Ultrasonic_And_Control_Relay();
+//         Process_Ultrasonic_And_Control_Relay();
  	  	SEND_ALL ();
-    	static uint32_t last_us_trigger_time=0 ;
 
 
   /* USER CODE END 2 */
@@ -330,36 +334,44 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1){
-	    if (HAL_GetTick() - last_us_trigger_time >= 600) {
-	            US01_TriggerAll_Sequential();      // Blocking đo 4 cảm biến
-	            last_us_trigger_time = HAL_GetTick();
-	        }
-	    Process_Ultrasonic_And_Control_Relay();
+//	    if (HAL_GetTick() - last_us_trigger_time >= 600) {
+//	            US01_TriggerAll_Sequential();      // Blocking đo 4 cảm biến
+//	            last_us_trigger_time = HAL_GetTick();
+//	        }
 	    SEND_ALL ();
-	  uint32_t now = HAL_GetTick();
-//	      // Kiểm tra IMU định kỳ 50ms
-	      static uint32_t last_imu_check = 0;
-	      if (now - last_imu_check >= 50) {
-	          BNO055_CheckAndRecover();
-	          last_imu_check = now;
-	      }
+	    uint8_t temp_byte;
+	    // 1. Hướng từ Bluetooth (UART2) -> STM32 -> Đồng hồ (UART1)
+	        // Tăng timeout lên 10ms để chờ byte hoàn tất
+	        if (HAL_UART_Receive(&huart2, &temp_byte, 1, 10) == HAL_OK) {
+	            // Gửi sang đồng hồ
+	            HAL_UART_Transmit(&huart1, &temp_byte, 1, 10);
+	            // Nháy LED xanh (PD12) để xác nhận có dữ liệu từ Bluetooth tới
+	            HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_12);
+	        }
 
-
-
-//	    if (HAL_GetTick() - last_tick_can_stat >= 1000) {
-//	           char msg[64];
-//	           snprintf(msg, sizeof(msg), "\r\nCAN TX/s: %lu | RX/s: %lu\r\n", can_tx_count, can_rx_count);
-//	           HAL_UART_Transmit(&huart1, (uint8_t*)msg, strlen(msg), HAL_MAX_DELAY);
-//
-//	           can_tx_count = 0;
-//	           can_rx_count = 0;
-//	           last_tick_can_stat = HAL_GetTick();
-//	       }
-
-
-
-
-
+	        // 2. Hướng từ Đồng hồ (UART1) -> STM32 -> Bluetooth (UART2)
+	        if (HAL_UART_Receive(&huart1, &temp_byte, 1, 10) == HAL_OK) {
+	            // Gửi trả lại Bluetooth để hiện lên điện thoại/Hercules
+	            HAL_UART_Transmit(&huart2, &temp_byte, 1, 10);
+	            // Nháy LED cam (PD13) để xác nhận đồng hồ CÓ PHẢN HỒI
+	            HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_13);
+	        }
+//	  if (HAL_UART_Receive(&huart2, rx_buffer, 8, 1000) == HAL_OK)
+//	        {
+//	            // So sánh mảng nhận được với mảng mẫu cmd_compare
+//	            if (memcmp(rx_buffer, cmd_compare, 8) == 0)
+//	            {
+//	                // Nếu đúng, in thông báo OK ra lại Hercules
+//	                HAL_UART_Transmit(&huart2, (uint8_t*)msg_ok, strlen(msg_ok), 100);
+//	                // Hoặc gửi ngược lại chính chuỗi đó để kiểm tra
+//	                HAL_UART_Transmit(&huart2, rx_buffer, 8, 100);
+//	            }
+//	            else
+//	            {
+//	                // Nếu sai, báo Fail
+//	                HAL_UART_Transmit(&huart2, (uint8_t*)msg_fail, strlen(msg_fail), 100);
+//	            }
+//	        }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -491,7 +503,7 @@ static void MX_CAN1_Init(void)
   hcan1.Init.AutoWakeUp = ENABLE;
   hcan1.Init.AutoRetransmission = ENABLE;
   hcan1.Init.ReceiveFifoLocked = DISABLE;
-  hcan1.Init.TransmitFifoPriority = DISABLE;
+  hcan1.Init.TransmitFifoPriority = ENABLE;
   if (HAL_CAN_Init(&hcan1) != HAL_OK)
   {
     Error_Handler();
@@ -1091,7 +1103,7 @@ static void MX_USART1_UART_Init(void)
 
   /* USER CODE END USART1_Init 1 */
   huart1.Instance = USART1;
-  huart1.Init.BaudRate = 115200;
+  huart1.Init.BaudRate = 9600;
   huart1.Init.WordLength = UART_WORDLENGTH_8B;
   huart1.Init.StopBits = UART_STOPBITS_1;
   huart1.Init.Parity = UART_PARITY_NONE;
@@ -1105,6 +1117,39 @@ static void MX_USART1_UART_Init(void)
   /* USER CODE BEGIN USART1_Init 2 */
 
   /* USER CODE END USART1_Init 2 */
+
+}
+
+/**
+  * @brief USART2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_USART2_UART_Init(void)
+{
+
+  /* USER CODE BEGIN USART2_Init 0 */
+
+  /* USER CODE END USART2_Init 0 */
+
+  /* USER CODE BEGIN USART2_Init 1 */
+
+  /* USER CODE END USART2_Init 1 */
+  huart2.Instance = USART2;
+  huart2.Init.BaudRate = 9600;
+  huart2.Init.WordLength = UART_WORDLENGTH_8B;
+  huart2.Init.StopBits = UART_STOPBITS_1;
+  huart2.Init.Parity = UART_PARITY_NONE;
+  huart2.Init.Mode = UART_MODE_TX_RX;
+  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+  if (HAL_UART_Init(&huart2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN USART2_Init 2 */
+
+  /* USER CODE END USART2_Init 2 */
 
 }
 
@@ -1145,7 +1190,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_6, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4|GPIO_PIN_6, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);
@@ -1165,17 +1210,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PA2 PA4 PA6 */
-  GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_4|GPIO_PIN_6;
+  /*Configure GPIO pins : PA4 PA6 */
+  GPIO_InitStruct.Pin = GPIO_PIN_4|GPIO_PIN_6;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : PA3 */
-  GPIO_InitStruct.Pin = GPIO_PIN_3;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
