@@ -338,6 +338,7 @@ int main(void)
 //	            US01_TriggerAll_Sequential();      // Blocking đo 4 cảm biến
 //	            last_us_trigger_time = HAL_GetTick();
 //	        }
+		H52CT_Read_And_Process(&huart1);
 	    SEND_ALL ();
 	    uint8_t temp_byte;
 	    // 1. Hướng từ Bluetooth (UART2) -> STM32 -> Đồng hồ (UART1)
